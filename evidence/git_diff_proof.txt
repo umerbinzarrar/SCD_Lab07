@@ -1,0 +1,39 @@
+$ git log --oneline --decorate
+75621ef (HEAD -> main) Add WhatsAppChannel as a new pluggable channel (no core files edited)
+caa66f3 (tag: baseline-core) Baseline: NotificationChannel interface, Email/SMS/Push channels, dispatcher, tests
+
+$ git diff --name-status baseline-core HEAD
+M	main.py
+A	notifications/whatsapp_channel.py
+A	tests/test_whatsapp_channel.py
+
+$ git diff --stat baseline-core HEAD
+ main.py                           |  2 ++
+ notifications/whatsapp_channel.py | 20 ++++++++++++++++++++
+ tests/test_whatsapp_channel.py    | 21 +++++++++++++++++++++
+ 3 files changed, 43 insertions(+)
+
+$ git diff --name-status baseline-core HEAD -- notifications/
+A	notifications/whatsapp_channel.py
+
+$ git diff baseline-core HEAD -- main.py   (composition root: the only edited file)
+diff --git a/main.py b/main.py
+index c5c5f26..572e5a2 100644
+--- a/main.py
++++ b/main.py
+@@ -9,6 +9,7 @@ from notifications.dispatcher import NotificationDispatcher
+ from notifications.email_channel import EmailChannel
+ from notifications.push_channel import PushChannel
+ from notifications.sms_channel import SMSChannel
++from notifications.whatsapp_channel import WhatsAppChannel
+ 
+ 
+ def build_dispatcher() -> NotificationDispatcher:
+@@ -16,6 +17,7 @@ def build_dispatcher() -> NotificationDispatcher:
+         EmailChannel(),
+         SMSChannel(),
+         PushChannel(),
++        WhatsAppChannel(),
+     ]
+     return NotificationDispatcher(channels)
+ 

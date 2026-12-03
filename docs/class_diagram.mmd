@@ -1,0 +1,26 @@
+classDiagram
+    direction LR
+    class NotificationChannel {
+        <<abstract>>
+        +name: str
+        +send(notification) DeliveryResult*
+    }
+    class NotificationDispatcher {
+        -_channels: list~NotificationChannel~
+        +notify(notification) list~DeliveryResult~
+    }
+    class EmailChannel { +send(notification) }
+    class SMSChannel { +send(notification) }
+    class PushChannel { +send(notification) }
+    class WhatsAppChannel { +send(notification) }
+    class Notification {
+        +recipient: str
+        +subject: str
+        +body: str
+    }
+    NotificationDispatcher o-- "0..*" NotificationChannel : sends to every
+    NotificationChannel <|-- EmailChannel
+    NotificationChannel <|-- SMSChannel
+    NotificationChannel <|-- PushChannel
+    NotificationChannel <|-- WhatsAppChannel : added later (new file only)
+    NotificationDispatcher ..> Notification

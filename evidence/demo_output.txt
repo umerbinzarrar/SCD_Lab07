@@ -1,0 +1,11 @@
+Active channels: email, sms, push, whatsapp
+
+[EMAIL] events@campus.edu -> FA23-BSE-081: Tech Talk moved to Hall B
+[SMS] -> FA23-BSE-081: Tech Talk moved to Hall B: The AI in Software Design talk on Friday is now in Hall B at 2 PM.
+[PUSH] -> FA23-BSE-081's device: Tech Talk moved to Hall B
+[WHATSAPP] -> FA23-BSE-081: *Tech Talk moved to Hall B* The AI in Software Design talk on Friday is now in Hall B at 2 PM.
+
+OK   email     emailed FA23-BSE-081
+OK   sms       texted FA23-BSE-081
+OK   push      pushed to FA23-BSE-081
+OK   whatsapp  messaged FA23-BSE-081

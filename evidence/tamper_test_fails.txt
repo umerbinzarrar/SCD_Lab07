@@ -1,0 +1,61 @@
+# Negative check: a one-line comment was added to notifications/dispatcher.py,
+# then the open/closed tests were run. They must FAIL.
+
+$ git diff --stat
+ notifications/dispatcher.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ pytest tests/test_open_closed.py
+============================= test session starts =============================
+collecting ... collected 6 items
+
+tests/test_open_closed.py::test_core_file_is_unchanged_since_baseline[notifications/channel.py] PASSED [ 16%]
+tests/test_open_closed.py::test_core_file_is_unchanged_since_baseline[notifications/dispatcher.py] FAILED [ 33%]
+tests/test_open_closed.py::test_core_file_is_unchanged_since_baseline[notifications/email_channel.py] PASSED [ 50%]
+tests/test_open_closed.py::test_core_file_is_unchanged_since_baseline[notifications/sms_channel.py] PASSED [ 66%]
+tests/test_open_closed.py::test_core_file_is_unchanged_since_baseline[notifications/push_channel.py] PASSED [ 83%]
+tests/test_open_closed.py::test_git_shows_only_added_files_in_core_package FAILED [100%]
+
+================================== FAILURES ===================================
+___ test_core_file_is_unchanged_since_baseline[notifications/dispatcher.py] ___
+
+core_file = 'notifications/dispatcher.py'
+
+    @pytest.mark.parametrize("core_file", CORE_FILES)
+    def test_core_file_is_unchanged_since_baseline(core_file):
+        baseline = json.loads(HASH_FILE.read_text(encoding="utf-8"))
+>       assert fingerprint(core_file) == baseline[core_file], (
+            f"{core_file} was edited. Extend the system with a NEW channel class "
+            f"instead of modifying existing code."
+        )
+E       AssertionError: notifications/dispatcher.py was edited. Extend the system with a NEW channel class instead of modifying existing code.
+E       assert '762aa6013e9f...d0efa05a453ef' == 'df4a991ba3bf...2582238f93a1a'
+E         
+E         - df4a991ba3bff9fa07a38d9b56ef1f465f2db50ff757d2fca952582238f93a1a
+E         + 762aa6013e9f55672536befb827787b669775e0079edaa2e6dcd0efa05a453ef
+
+tests\test_open_closed.py:29: AssertionError
+_______________ test_git_shows_only_added_files_in_core_package _______________
+
+    @pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
+    def test_git_shows_only_added_files_in_core_package():
+        if _git("rev-parse", "--verify", BASELINE_TAG).returncode != 0:
+            pytest.skip(f"no '{BASELINE_TAG}' tag in this checkout")
+    
+        committed = _git("diff", "--name-status", BASELINE_TAG, "HEAD", "--", "notifications/")
+        uncommitted = _git("diff", "--name-status", "HEAD", "--", "notifications/")
+        changes = [
+            line.split("\t")
+            for line in (committed.stdout + uncommitted.stdout).splitlines()
+            if line.strip()
+        ]
+        touched = [path for status, *paths in changes if status != "A" for path in paths]
+>       assert not touched, f"existing core files were changed: {touched}"
+E       AssertionError: existing core files were changed: ['notifications/dispatcher.py']
+E       assert not ['notifications/dispatcher.py']
+
+tests\test_open_closed.py:52: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_open_closed.py::test_core_file_is_unchanged_since_baseline[notifications/dispatcher.py]
+FAILED tests/test_open_closed.py::test_git_shows_only_added_files_in_core_package
+========================= 2 failed, 4 passed in 0.39s =========================
