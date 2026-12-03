@@ -1,0 +1,7 @@
+{
+  "notifications/channel.py": "e7d44c284719fb59572a2eb31cc9ed7744521d62d2586735500c3f299e5c5774",
+  "notifications/dispatcher.py": "df4a991ba3bff9fa07a38d9b56ef1f465f2db50ff757d2fca952582238f93a1a",
+  "notifications/email_channel.py": "15dc954f5012ad9e5a030de6f98ed273808453fcd05a5224959ba79872e7a448",
+  "notifications/sms_channel.py": "f7065e88f6c8e002249c7ee6e523aca86d35661db5d0b500c7594752f6b05f8a",
+  "notifications/push_channel.py": "0cefedc79abc07084b15807f8e4b879765224a60eef6b55dad4226ad4835a6e3"
+}
