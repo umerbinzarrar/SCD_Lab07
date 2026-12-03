@@ -9,6 +9,7 @@ from notifications.dispatcher import NotificationDispatcher
 from notifications.email_channel import EmailChannel
 from notifications.push_channel import PushChannel
 from notifications.sms_channel import SMSChannel
+from notifications.whatsapp_channel import WhatsAppChannel
 
 
 def build_dispatcher() -> NotificationDispatcher:
@@ -16,6 +17,7 @@ def build_dispatcher() -> NotificationDispatcher:
         EmailChannel(),
         SMSChannel(),
         PushChannel(),
+        WhatsAppChannel(),
     ]
     return NotificationDispatcher(channels)
 
